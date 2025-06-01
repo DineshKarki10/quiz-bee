@@ -1,0 +1,4 @@
+# Files with these files will be ignored, not to be pushed.
+*.o
+/player
+*.log
