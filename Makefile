@@ -3,7 +3,7 @@
 CC = gcc # Use the gcc compiler
 CFLAGS = -Wall -Wextra #Enable all warnings, reduces errors
 LIBS = -lao -lmpg123 -lpthread #Link the assigned libraries
-INCLUDES = -Iinclude #Look for headers in include/
+INCLUDES = -include #Look for headers in include/
 
 # 2. File Lists
 
