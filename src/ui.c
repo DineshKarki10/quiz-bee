@@ -1,6 +1,6 @@
-
-#include "ui.h"
 #include "playlist.h"
+#include "ui.h"
+#include<stdio.h>
 #include <pthread.h> // Threading
 #include <unistd.h>  // usleep()
 
