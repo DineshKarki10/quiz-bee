@@ -23,7 +23,7 @@ int getValidIntegerInput(int min, int max)
         if (scanf("%d", &input) != 1)
         {
             clearInputBuffer();
-            printf("Invalid input. Please enter a number between %d and %d: ", min, max);
+            printf(" \033[0;31m Invalid input. Please enter a number between %d and %d: \033[0m", min, max);
             continue;
         }
         clearInputBuffer();
@@ -32,14 +32,14 @@ int getValidIntegerInput(int min, int max)
         {
             return input;
         }
-        printf("Please enter a number between %d and %d: ", min, max);
+        printf("Please enter a number between %d and %d: \n", min, max);
     }
 }
 
 // Displays the main program menu
 void displayMainMenu()
 {
-    printf("\n*** Quiz Battle Menu ***\n");
+    printf("\n\033[38;2;255;165;0m *** Quiz Battle Menu *** \033[0m\n");
     printf("1. Start 2-Player Quiz\n");
     printf("2. Exit\n");
     printf("Enter your choice (1-2): ");

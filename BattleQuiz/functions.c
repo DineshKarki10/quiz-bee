@@ -32,16 +32,16 @@ void playQuizGame()
     player2[strcspn(player2, "\n")] = '\0'; // Remove newline
 
     // Get number of rounds with validation
-    printf("\nHow many rounds do you want to play? (%d-%d): ", MIN_ROUNDS, MAX_ROUNDS);
+    printf("\nHow many rounds do you want to play? (%d-%d): \n", MIN_ROUNDS, MAX_ROUNDS);
     rounds = getValidIntegerInput(MIN_ROUNDS, MAX_ROUNDS);
 
-    printf("\n=== Starting Quiz: %s vs %s (%d rounds) ===\n",
+    printf("\n \033[0;33m === Starting Quiz: %s vs %s (%d rounds) === \033[0m\n",
            player1, player2, rounds);
 
     // Game loop - play specified number of rounds
     for (int currentRound = 1; currentRound <= rounds; currentRound++)
     {
-        printf("\n--- Round %d ---\n", currentRound);
+        printf("\n \033[38;2;255;255;0m --- Round %d --- \033[0m \n", currentRound);
 
         // Player 1 asks, Player 2 answers
         runQuestionRound(player1, player2, &player2Score);
@@ -51,18 +51,18 @@ void playQuizGame()
     }
 
     // Display final results
-    printf("\n*** FINAL SCORES ***\n");
+    printf("\n\033[38;2;255;165;0m*** FINAL SCORES *** \033[0m \n");
     printf("%s: %d points\n", player1, player1Score);
     printf("%s: %d points\n", player2, player2Score);
 
     // Determine and announce winner
     if (player1Score > player2Score)
     {
-        printf("\n Congratulations!!! %s !! \n", player1);
+        printf("\n \033[1;92m Congratulations!!! %s !! \033[0m\n", player1);
     }
     else if (player2Score > player1Score)
     {
-        printf("\n Congratulations!!! %s !! \n", player2);
+        printf("\n \033[1;92m Congratulations!!! %s !! \033[0m\n", player2);
     }
     else
     {
@@ -151,7 +151,7 @@ void runQuestionRound(const char *asker, const char *answerer, int *score)
             break;
         }
         // For invalid entry and asking for re-entry
-        printf("Invalid input. Please enter A, B, or C.\n");
+        printf("\033[0;31m Invalid input. Please enter A, B, or C. \033[0m\n");
     }
 
 // Clear screen before showing question to answerer
@@ -185,17 +185,17 @@ void runQuestionRound(const char *asker, const char *answerer, int *score)
             break;
         }
         // For invalid entry and asking for re-entry
-        printf("Invalid input. Please enter A, B, or C.\n");
+        printf("\033[0;31m Invalid input. Please enter A, B, or C. \033[0m\n");
     }
 
     // Check answer and update score
     if (playerAnswer == currentQuestion.correct_answer) // Correct answer
     {
-        printf("Correct! +1 point\n");
+        printf("\033[0;32m Correct! +1 point \033[0m\n");
         (*score)++; // update score
     }
     else // Wrong answer
     {
-        printf("Wrong! Correct answer was %c\n", currentQuestion.correct_answer);
+        printf("\033[0;31m Wrong! Correct answer was %c \033[0m\n", currentQuestion.correct_answer);
     }
 }
